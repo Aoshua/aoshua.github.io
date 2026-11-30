@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: November 2, 2026**
+**Last updated: November 30, 2026**
 
 This Privacy Policy explains what information the Territor.io mobile app ("Territor.io", "the app", "we", "us")
 collects, why we collect it, who we share it with, and the choices and rights you have. Territor.io is
@@ -26,12 +26,12 @@ which have their own privacy policies — see [Third parties we share data with]
 - Other players can see your **username, profile color, captured area, and the shape of the loops you
   publish** — not your real name, email, or photo.
 - We **do not sell your data**, and we don't run analytics or advertising trackers in the app today.
+  We only record when your account last used the app, so we can count how many people play.
 - You can **delete your account and data** at any time — see [Deleting your data](#deleting-your-data).
 
 ## Information we collect
 
 ### Account and profile information
-
 When you sign in with **Google** or **Apple**, we receive and store a basic profile from that provider
 via Firebase Authentication:
 
@@ -43,11 +43,13 @@ via Firebase Authentication:
 You also choose a **username** and a **profile color** inside Territor.io. Your username is how you appear to
 other players.
 
+We also record when your account last used the app, so we can count how many people play. We only
+use it in aggregate.
+
 > We never receive or store your Google or Apple password. Sign-in is handled entirely by Google,
 > Apple, and Firebase Authentication.
 
 ### Location information
-
 When you start recording a run, Territor.io collects **precise GPS location** from your device so it can trace
 your route and calculate the area your loop encloses.
 
@@ -65,7 +67,6 @@ your route and calculate the area your loop encloses.
 > is in progress or waiting to sync.
 
 ### Run and gameplay information
-
 For each run you record and submit, we store:
 
 - the **enclosed loop boundary** (a simplified polygon) and its **area**,
@@ -88,7 +89,6 @@ For each run you record and submit, we store:
 > loop boundary you submit; we don't track you to those places.
 
 ### Runs imported from Apple Health (iOS only, optional)
-
 On iOS, you can turn on **Apple Fitness sync** in Settings. When you do, and after you grant the
 Apple Health permission prompt, Territor.io reads your **running, walking and hiking workouts and their GPS routes** from
 Apple Health so activities you recorded on your Apple Watch (or another app that saves workouts to
@@ -119,7 +119,6 @@ inbox, and are pushed only while you allow notifications. When you sign out or d
 remove your device tokens.
 
 ### On-device information
-
 If you finish a run while offline, the full run — including its track points — is stored **locally on
 your device** until it can be submitted, then cleared. This data stays on your device and is not
 readable by us until you submit the run.
@@ -136,15 +135,15 @@ attached and shows you what is being sent — you can remove the attachment or c
 The log is also removed when you uninstall the app or clear its data.
 
 ### Information we do **not** collect today
-
 Territor.io does **not** include the Firebase Analytics SDK, any crash-reporting SDK, or any advertising
-SDK — the app ships with no analytics, telemetry, or advertising trackers of any kind. We do not request
+SDK — the app ships with no analytics, telemetry, or advertising trackers of any kind. The only usage
+information we keep is the last time your account used the app (see
+[Account and profile information](#account-and-profile-information)). We do not request
 access to your contacts, photos, camera, or microphone. The only health/fitness data we ever read is
 your **running, walking and hiking workouts and their routes from Apple Health**, and only if you turn on Apple Fitness
 sync (see [Runs imported from Apple Health](#runs-imported-from-apple-health-ios-only-optional)).
 
 ### Planned features (not yet active)
-
 Territor.io is under active development. Features described in our app materials but **not yet live** may, when
 released, involve additional data — for example:
 
@@ -172,6 +171,7 @@ We use the information above to:
   or another Health-connected app so they appear in your history;
 - send you notifications about your games (for example, when your territory is taken, your score is
   passed, or a season you play in ends);
+- count how many people use the app, in aggregate, so we can run and improve the game;
 - keep the game fair (detecting implausible speeds, GPS quality problems, and suspicious loops);
 - respond to your support requests and comply with legal obligations.
 
@@ -205,15 +205,15 @@ the global map.
 Territor.io relies on the following service providers ("sub-processors"). Each handles only what it needs to
 provide its service:
 
-| Provider                                         | Purpose                              | What it receives                                                                            |
-| ------------------------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------- |
-| **Google Firebase Authentication** (Google LLC)  | Sign-in and identity                 | Your Google/Apple account identity and tokens                                               |
-| **Google Firebase Cloud Messaging** (Google LLC) | Push notification delivery           | Your device push token and the notification's title and text                                |
-| **Google Sign-In / Apple Sign-In**               | Authentication providers             | Your account credentials (handled by them, not us)                                          |
-| **MapTiler / CARTO / OpenStreetMap**             | Base map tiles                       | The map area (coordinates) your device is viewing                                           |
-| **Open-Meteo**                                   | Weather & elevation for scoring      | A downsampled sample of your route's coordinates, plus the run's times (sent by our server) |
-| **Overpass API / OpenStreetMap**                 | Landmark data for the Landmark rules | Map-area coordinates (sent by our server, not by your device)                               |
-| **Fly.io** and **Neon** (database)               | Hosting and data storage             | The account and run data described above                                                    |
+| Provider | Purpose | What it receives |
+|---|---|---|
+| **Google Firebase Authentication** (Google LLC) | Sign-in and identity | Your Google/Apple account identity and tokens |
+| **Google Firebase Cloud Messaging** (Google LLC) | Push notification delivery | Your device push token and the notification's title and text |
+| **Google Sign-In / Apple Sign-In** | Authentication providers | Your account credentials (handled by them, not us) |
+| **Esri (ArcGIS) / MapTiler / OpenStreetMap** | Base map tiles | The map area (coordinates) your device is viewing |
+| **Open-Meteo** | Weather & elevation for scoring | A downsampled sample of your route's coordinates, plus the run's times (sent by our server) |
+| **Overpass API / OpenStreetMap** | Landmark data for the Landmark rules | Map-area coordinates (sent by our server, not by your device) |
+| **Fly.io** and **Neon** (database) | Hosting and data storage | The account and run data described above |
 
 If you choose to email us a bug report or a support request, it travels through **your own email
 provider** and is received at a **Google-hosted (Gmail) address**, so Google handles the message and
@@ -237,13 +237,12 @@ We keep your account and run data for as long as your account is active. You can
 associated data at any time — see [Account and Data Deletion](AccountAndDataDeletion.md).
 
 ### Deleting your data
-
 When you delete your account, we remove your loops and their publications, your group memberships, your
 trophies, and your landmark claims — along with the per-run snapshots (conditions, achievements, and
 enclosed landmarks) attached to those runs. We also remove your rows on past seasons' final standings,
 the record of which season recaps you've seen, your registered device tokens, and any notifications you
 have sent or received, and you are removed as the Captain of any season. We then anonymize your account record, clearing your email,
-username, display name, and photo. Your sign-in identity is deleted from Firebase Authentication as part
+username, display name, photo, and the time your account last used the app. Your sign-in identity is deleted from Firebase Authentication as part
 of the process. Some information may be retained where required for legal, security, or fraud-prevention
 reasons.
 
