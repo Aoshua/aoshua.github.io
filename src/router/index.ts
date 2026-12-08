@@ -42,6 +42,13 @@ const router = createRouter({
 			component: () => import("@/views/AccountDeletionView.vue"),
 			meta: metaFor("/account-deletion"),
 		},
+		{
+			path: "/join",
+			alias: "/join/",
+			name: "join",
+			component: () => import("@/views/JoinView.vue"),
+			meta: metaFor("/join"),
+		},
 	],
 	scrollBehavior(to, _from, savedPosition) {
 		if (to.hash) {

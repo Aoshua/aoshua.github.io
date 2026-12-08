@@ -6,6 +6,8 @@ export interface SitePage {
 	path: string
 	title: string
 	description: string
+	/** Keep the page out of search results: it only means something with a link's query string. */
+	noindex?: boolean
 }
 
 export const sitePages: SitePage[] = [
@@ -28,5 +30,12 @@ export const sitePages: SitePage[] = [
 		path: "/account-deletion",
 		title: "Account and Data Deletion — Territor.io | Forsyte Studios",
 		description: "How to delete your Territor.io account and the data associated with it, and what happens when you do.",
+	},
+	{
+		// The app shares group invites as /join/?code=K7M2QX (Runio repo: app/lib/core/links/app_links.dart).
+		path: "/join",
+		title: "Join a group on Territor.io | Forsyte Studios",
+		description: "You're invited to a Territor.io group. Get the free app and enter your invite code.",
+		noindex: true,
 	},
 ]

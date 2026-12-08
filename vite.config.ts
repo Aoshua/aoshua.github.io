@@ -23,12 +23,16 @@ function staticRoutePages(): Plugin {
       const html = index.source.toString()
       for (const page of sitePages) {
         if (page.path === '/') continue
+        let source = html
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${page.description}$2`)
+        if (page.noindex) {
+          source = source.replace('</head>', '\t<meta name="robots" content="noindex" />\n\t</head>')
+        }
         this.emitFile({
           type: 'asset',
           fileName: `${page.path.replace(/^\//, '')}/index.html`,
-          source: html
-            .replace(/<title>[\s\S]*?<\/title>/, `<title>${page.title}</title>`)
-            .replace(/(<meta name="description" content=")[^"]*(")/, `$1${page.description}$2`)
+          source
         })
       }
     }
